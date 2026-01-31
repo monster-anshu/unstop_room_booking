@@ -61,6 +61,34 @@ export default function Home() {
     setBookingResult(null);
   };
 
+  const handleRandomBook = () => {
+    const availableRooms = rooms.filter((room) => room.isAvailable);
+    
+    if (availableRooms.length === 0) {
+      setBookingResult({
+        selectedRooms: [],
+        totalTravelTime: 0,
+        verticalTime: 0,
+        horizontalTime: 0,
+        message: "No available rooms to book randomly",
+      });
+      return;
+    }
+
+    // Randomly select 1-5 rooms (or fewer if not enough available)
+    const maxToBook = Math.min(5, availableRooms.length);
+    const numToBook = Math.floor(Math.random() * maxToBook) + 1;
+    
+    // Shuffle and take random rooms
+    const shuffled = [...availableRooms].sort(() => Math.random() - 0.5);
+    const randomRooms = shuffled.slice(0, numToBook);
+    
+    // Book them immediately
+    const updatedRooms = bookRooms(rooms, randomRooms);
+    setRooms(updatedRooms);
+    setBookingResult(null);
+  };
+
   return (
     <main className="min-h-screen bg-linear-to-br from-slate-50 to-slate-200 p-8">
       <div className="max-w-340 mx-auto">
@@ -73,10 +101,13 @@ export default function Home() {
 
         <Controller
           numberOfRooms={numberOfRoomsToBook}
-          onNumberChange={setNumberOfRoomsToBook}
+          onNumberChange={(n) =>
+            setNumberOfRoomsToBook(Math.min(5, Math.max(1, n)))
+          }
           onFindRooms={handleFindOptimalRooms}
           onBookRooms={handleBookRooms}
           onReset={handleReset}
+          onRandomBook={handleRandomBook}
           bookingResult={bookingResult}
         />
 

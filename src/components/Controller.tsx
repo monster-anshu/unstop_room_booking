@@ -8,6 +8,7 @@ type IControllerProps = {
   onFindRooms: () => void;
   onBookRooms: () => void;
   onReset: () => void;
+  onRandomBook: () => void;
   bookingResult: BookingResult | null;
 };
 
@@ -17,6 +18,7 @@ const Controller: FC<IControllerProps> = ({
   onFindRooms,
   onBookRooms,
   onReset,
+  onRandomBook,
   bookingResult,
 }) => {
   return (
@@ -31,7 +33,10 @@ const Controller: FC<IControllerProps> = ({
             min="1"
             max="5"
             value={numberOfRooms}
-            onChange={(e) => onNumberChange(Number(e.target.value))}
+            onChange={(e) => {
+              const value = Math.min(5, Math.max(1, Number(e.target.value)));
+              onNumberChange(value);
+            }}
             className="w-full px-4 py-3 border-2 border-slate-300 rounded-lg focus:border-blue-500 focus:outline-none transition-colors text-lg font-semibold"
           />
         </div>
@@ -57,6 +62,13 @@ const Controller: FC<IControllerProps> = ({
           className="px-6 py-3 bg-linear-to-r from-slate-600 to-slate-700 hover:from-slate-700 hover:to-slate-800 text-white font-semibold rounded-lg shadow-md hover:shadow-lg transition-all duration-200"
         >
           Reset All
+        </Button>
+
+        <Button
+          onClick={onRandomBook}
+          className="px-6 py-3 bg-linear-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800 text-white font-semibold rounded-lg shadow-md hover:shadow-lg transition-all duration-200"
+        >
+          Random Book
         </Button>
       </div>
 
